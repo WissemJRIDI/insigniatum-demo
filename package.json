@@ -16,7 +16,7 @@
     "@visx/scale": "^3.3.0",
     "@visx/shape": "^3.3.0",
     "@visx/visx": "^3.12.0",
-    "d3": "^7.9.0",
+    "d3": "^7.9.2",
     "framer-motion": "^12.0.6",
     "lucide-react": "^0.474.0",
     "mermaid": "^11.4.1",
