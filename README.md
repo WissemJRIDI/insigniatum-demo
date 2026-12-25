@@ -8,9 +8,9 @@ Interactive computer-architecture learning PWA — RISC-V, pipelines and the mem
 
 [Quick start](#quick-start) · [Topics](#topics) · [Architecture](docs/architecture.md) · [Report a bug](https://github.com/WissemJRIDI/insigniatum-demo/issues)
 
-![Insigniatum topic tour — labelled illustration, seeded dummy content](docs/assets/demo.gif)
+![Real capture: Insigniatum topic tour with RISC-V pipeline, memory and instruction-format diagrams](docs/assets/demo.gif)
 
-*Illustration of the topic tour (not a screen capture).*
+*Real screen capture of the running app (headless Chromium) — home, topic overview, RISC-V tabs (pipeline / memory hierarchy / instruction formats), processor, memory and microcontroller topics. [MP4 version](docs/assets/demo.mp4).*
 
 ## Highlights
 
