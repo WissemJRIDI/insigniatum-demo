@@ -1,0 +1,8 @@
+name: Feature request
+description: Topic or visualisation idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: Idea }
+    validations: { required: true }

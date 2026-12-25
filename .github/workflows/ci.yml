@@ -1,0 +1,31 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No env/db/generated SW tracked
+        run: |
+          test -z "$(git ls-files | grep -E '\.(db|sqlite)$|^\.env$|^public/(sw|workbox-)' || true)"
+      - name: Local links exist
+        run: |
+          python3 - <<'EOF'
+          import re,pathlib,sys
+          bad=[]
+          for md in pathlib.Path('.').rglob('*.md'):
+              if 'node_modules' in str(md): continue
+              for link in re.findall(r'\]\(([^)#]+)\)', md.read_text(errors='ignore')):
+                  if link.startswith(('http','mailto')): continue
+                  if not (md.parent/link).exists(): bad.append(f'{md}: {link}')
+          print(bad); sys.exit(1 if bad else 0)
+          EOF
